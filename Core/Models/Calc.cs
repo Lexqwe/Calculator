@@ -13,18 +13,4 @@ internal class Calc
     internal bool IsDotInput;
     internal int ValuesAfterDot;
     internal decimal PrevFirstOperand;
-
-    //internal Calc()
-    //{
-    //    currentValue = 0;
-    //    collectedValue = 0;
-    //    prevCollectedValue = 0;
-    //    valueAfterDot = 0;
-    //    currentOperation = Operation.None;
-    //    prevOperation = Operation.None;
-    //    isStartInput = false;
-    //    isEquallyInput = false;
-    //    isDotInput = false;
-    //    isError = false;
-    //}
 }

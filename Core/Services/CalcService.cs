@@ -192,16 +192,67 @@ public class CalcService :ICalc
 
     public CalcState GetState() {
         return new CalcState(
-            calculator.CurrentValue,
-            calculator.CollectedValue, 
-            calculator.CurrentOperation, 
-            calculator.IsDotInput, 
-            calculator.IsError, 
-            calculator.ValuesAfterDot,
-            calculator.IsEquallyInput,
-            calculator.PrevOperation,
-            calculator.PrevCollectedValue,
-            calculator.PrevFirstOperand
+            BuildDisplay(),
+            BuildExxpression()
         );
+    }
+
+    private string BuildDisplay()
+    {
+        if (calculator.IsError == true)
+        {
+            return "Ошибка";
+        }
+        else if (calculator.IsDotInput == true && calculator.ValuesAfterDot == 0)
+        {
+            return calculator.CurrentValue.ToString() + ",";
+        }
+        else if (calculator.ValuesAfterDot > 0)
+        {
+            return calculator.CurrentValue.ToString($"F{calculator.ValuesAfterDot}");
+        }
+        else
+        {
+            return calculator.CurrentValue.ToString();
+        }
+
+    }
+
+    private string BuildExxpression()
+    {
+        string prevop = OperationToSymbol(calculator.PrevOperation);
+        string op = OperationToSymbol(calculator.CurrentOperation);
+        if (calculator.IsEquallyInput)
+        {
+            return calculator.PrevFirstOperand.ToString() +
+            prevop +
+            calculator.PrevCollectedValue.ToString() +
+            "=";
+        }
+        else
+        {
+            if (calculator.CurrentOperation == Operation.None)
+            {
+                return "";
+            }
+            return calculator.CollectedValue.ToString() + op;
+        }
+    }
+
+    private string OperationToSymbol(Operation op)
+    {
+        switch (op)
+        {
+            case Operation.Addition:
+                return "+";
+            case Operation.Subtraction:
+                return "-";
+            case Operation.Multiplication:
+                return "*";
+            case Operation.Division:
+                return "/";
+            default:
+                return "";
+        }
     }
 }
