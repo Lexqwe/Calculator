@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="Core.Tests/Core.Tests.csproj" Id="6b71b9b8-5acc-4a01-93ad-992e562bbaaf" />
   <Project Path="Core/Core.csproj" Id="f2525b85-7c0c-4703-9c3b-79794a1d2cc8" />
   <Project Path="UI/UI.csproj" Id="9459d1f6-7c09-414b-ab98-0c3eb7c8e0d5">
     <Deploy Solution="Debug|*" />

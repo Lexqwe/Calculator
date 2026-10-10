@@ -10,7 +10,6 @@ namespace Core.ViewModels;
 public partial class CalculatorViewModel : ObservableObject
 {
     private ICalc service;
-    private CalcState state;
     [ObservableProperty] private string display;
     [ObservableProperty] private string expression;
     public CalculatorViewModel(ICalc _service)
@@ -21,65 +20,14 @@ public partial class CalculatorViewModel : ObservableObject
 
     private void Refresh()
     {
-        state = service.GetState();
-        Display = state.Display;
-        Expression = state.Expression;
+        Display = service.Display;
+        Expression = service.Expression;
     }
-
     
     [RelayCommand]
-    private void Number(string input)
+    private void Input(InputEnum input)
     {
-        service.InputNumber(int.Parse(input));
-        Refresh();
-    }
-
-    [RelayCommand]
-    private void SelectOperation(Operation operation)
-    {
-        service.InputOperation(operation);
-        Refresh();
-    }
-
-    [RelayCommand]
-    private void Dot()
-    {
-        service.InputDot();
-        Refresh();
-    }
-
-    [RelayCommand]
-    private void Equall()
-    {
-        service.InputEquall();
-        Refresh();
-    }
-
-    [RelayCommand]
-    private void RemoveLast()
-    {
-        service.RemoveLast();
-        Refresh();
-    }
-
-    [RelayCommand]
-    private void RemoveAll()
-    {
-        service.RemoveAll();
-        Refresh();
-    }
-
-    [RelayCommand]
-    private void RemoveEntry()
-    {
-        service.RemoveEntry();
-        Refresh();
-    }
-
-    [RelayCommand]
-    private void ChangeSign()
-    {
-        service.ChangeSign();
+        service.Input(input);
         Refresh();
     }
 }

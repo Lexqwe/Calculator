@@ -4,20 +4,20 @@ namespace UI
 {
     public partial class CalculatorPage : ContentPage
     {
-        private CalculatorViewModel viewModel;
+        private CalculatorViewModel _viewModel;
 
         public CalculatorPage(CalculatorViewModel vm)
         {
             InitializeComponent();
             BindingContext = vm;
-            viewModel = vm;
+            _viewModel = vm;
         }
 
         protected override void OnHandlerChanged()
         {
             base.OnHandlerChanged();
 #if WINDOWS
-            if(this.Handler?.PlatformView is Microsoft.Maui.Platform.ContentPanel nativeView)
+            if (this.Handler?.PlatformView is Microsoft.Maui.Platform.ContentPanel nativeView)
             {
                 nativeView.PreviewKeyUp += OnPlatformKeyUp;
             }
@@ -34,83 +34,84 @@ namespace UI
             }
 #endif
         }
+
 #if WINDOWS
         private void OnPlatformKeyUp(object sender, Microsoft.UI.Xaml.Input.KeyRoutedEventArgs input)
         {
             switch (input.Key)
             {
                 case Windows.System.VirtualKey.Number0:
-                    viewModel.NumberCommand.Execute("0");
+                    _viewModel.InputCommand.Execute(InputEnum.Zero);
                     input.Handled = true;
                     break;
                 case Windows.System.VirtualKey.Number1:
-                    viewModel.NumberCommand.Execute("1");
+                    _viewModel.InputCommand.Execute(InputEnum.One);
                     input.Handled = true;
                     break;
                 case Windows.System.VirtualKey.Number2:
-                    viewModel.NumberCommand.Execute("2");
+                    _viewModel.InputCommand.Execute(InputEnum.Two);
                     input.Handled = true;
                     break;
                 case Windows.System.VirtualKey.Number3:
-                    viewModel.NumberCommand.Execute("3");
+                    _viewModel.InputCommand.Execute(InputEnum.Three);
                     input.Handled = true;
                     break;
                 case Windows.System.VirtualKey.Number4:
-                    viewModel.NumberCommand.Execute("4");
+                    _viewModel.InputCommand.Execute(InputEnum.Four);
                     input.Handled = true;
                     break;
                 case Windows.System.VirtualKey.Number5:
-                    viewModel.NumberCommand.Execute("5");
+                    _viewModel.InputCommand.Execute(InputEnum.Five);
                     input.Handled = true;
                     break;
                 case Windows.System.VirtualKey.Number6:
-                    viewModel.NumberCommand.Execute("6");
+                    _viewModel.InputCommand.Execute(InputEnum.Six);
                     input.Handled = true;
                     break;
                 case Windows.System.VirtualKey.Number7:
-                    viewModel.NumberCommand.Execute("7");
+                    _viewModel.InputCommand.Execute(InputEnum.Seven);
                     input.Handled = true;
                     break;
                 case Windows.System.VirtualKey.Number8:
-                    viewModel.NumberCommand.Execute("8");
+                    _viewModel.InputCommand.Execute(InputEnum.Eight);
                     input.Handled = true;
                     break;
                 case Windows.System.VirtualKey.Number9:
-                    viewModel.NumberCommand.Execute("9");
+                    _viewModel.InputCommand.Execute(InputEnum.Nine);
                     input.Handled = true;
                     break;
 
                 case Windows.System.VirtualKey.Add:
-                    viewModel.SelectOperationCommand.Execute(Operation.Addition);
+                    _viewModel.InputCommand.Execute(InputEnum.Plus);
                     input.Handled = true;
                     break;
                 case Windows.System.VirtualKey.Subtract:
-                    viewModel.SelectOperationCommand.Execute(Operation.Subtraction);
+                    _viewModel.InputCommand.Execute(InputEnum.Minus);
                     input.Handled = true;
                     break;
                 case Windows.System.VirtualKey.Multiply:
-                    viewModel.SelectOperationCommand.Execute(Operation.Multiplication);
+                    _viewModel.InputCommand.Execute(InputEnum.Multiply);
                     input.Handled = true;
                     break;
                 case Windows.System.VirtualKey.Divide:
-                    viewModel.SelectOperationCommand.Execute(Operation.Division);
+                    _viewModel.InputCommand.Execute(InputEnum.Divide);
                     input.Handled = true;
                     break;
 
                 case Windows.System.VirtualKey.Decimal:
-                    viewModel.DotCommand.Execute(null);
+                    _viewModel.InputCommand.Execute(InputEnum.Decimal);
                     input.Handled = true;
                     break;
                 case Windows.System.VirtualKey.Enter:
-                    viewModel.EquallCommand.Execute(null);
+                    _viewModel.InputCommand.Execute(InputEnum.Equal);
                     input.Handled = true;
                     break;
-                case Windows.System.VirtualKey.Back: 
-                    viewModel.RemoveLastCommand.Execute(null);
+                case Windows.System.VirtualKey.Back:
+                    _viewModel.InputCommand.Execute(InputEnum.RemoveLast);
                     input.Handled = true;
                     break;
                 case Windows.System.VirtualKey.Escape:
-                    viewModel.RemoveAllCommand.Execute(null);
+                    _viewModel.InputCommand.Execute(InputEnum.RemoveAll);
                     input.Handled = true;
                     break;
 

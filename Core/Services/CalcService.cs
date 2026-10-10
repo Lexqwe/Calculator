@@ -5,254 +5,248 @@ namespace Core.Services;
 public class CalcService :ICalc
 {
     private Calc calculator = new();
-    private void CountResult(Operation operation)
+    public string Display => calculator.Display;
+    public string Expression => BuildExpression();
+    public void Input(InputEnum inputEnum)
     {
-        switch (operation) 
+        switch (inputEnum)
         {
-            case Operation.Addition:
-                calculator.CollectedValue = calculator.CollectedValue + calculator.CurrentValue;
-                break;
-            case Operation.Subtraction:
-                calculator.CollectedValue = calculator.CollectedValue - calculator.CurrentValue;
-                break;
-            case Operation.Multiplication:
-                calculator.CollectedValue = calculator.CollectedValue * calculator.CurrentValue;
-                break;
-            case Operation.Division:
-                if(calculator.CurrentValue== 0)
+            case InputEnum.Zero:
+            case InputEnum.One:
+            case InputEnum.Two:
+            case InputEnum.Three:
+            case InputEnum.Four:
+            case InputEnum.Five:
+            case InputEnum.Six:
+            case InputEnum.Seven:
+            case InputEnum.Eight:
+            case InputEnum.Nine:
+                if (calculator.IsError == true)
                 {
-                    calculator.IsError = true;
                     break;
                 }
-                calculator.CollectedValue = calculator.CollectedValue / calculator.CurrentValue;
+                if (calculator.IsEquallyInput == true)
+                {
+                    calculator.IsEquallyInput = false;
+                    calculator.PrevOperation = null;
+                    calculator.PrevOperand = null;
+                    calculator.PrevFirstOperand = null;
+                    calculator.IsStartInput = false;
+                    calculator.FirstOperand = null;
+                    calculator.Display = inputEnum.GetDescription();
+                }
+                else if (calculator.IsStartInput == true)
+                {
+                    calculator.IsStartInput = false;
+                    calculator.Display = inputEnum.GetDescription();
+                }
+                else if (calculator.Display == "0")
+                {
+                    calculator.Display = inputEnum.GetDescription();
+                }
+                else
+                {
+                    calculator.Display += inputEnum.GetDescription();
+                }
                 break;
+
+            case InputEnum.Plus:
+            case InputEnum.Minus:
+            case InputEnum.Multiply:
+            case InputEnum.Divide:
+                if (calculator.IsEquallyInput == true)
+                {
+                    calculator.IsEquallyInput = false;
+                    calculator.FirstOperand = Convert.ToDouble(calculator.Display);
+                }
+                else if (calculator.IsStartInput == true)
+                {
+                    // замена операции
+                }
+                else if (calculator.FirstOperand == null)
+                {
+                    calculator.FirstOperand = Convert.ToDouble(calculator.Display);
+                }
+                else
+                {
+                    double? result = CountResult(calculator.Operation, calculator.FirstOperand, Convert.ToDouble(calculator.Display));
+                    if (result == null)
+                    {
+                        calculator.IsError = true;
+                        break;
+                    }
+                    calculator.FirstOperand = result;
+                    calculator.Display = result.Value.ToString();
+                }
+                calculator.Operation = inputEnum;
+                calculator.IsStartInput = true;
+                break;
+
+            case InputEnum.Equal:
+                if (calculator.IsEquallyInput == true)
+                {
+                    if (calculator.PrevOperation == null || calculator.PrevOperand == null)
+                    {
+                        break;
+                    }
+                    double? repeated = CountResult(calculator.PrevOperation, Convert.ToDouble(calculator.Display), calculator.PrevOperand.Value);
+                    if (repeated == null)
+                    {
+                        calculator.IsError = true;
+                        break;
+                    }
+                    calculator.PrevFirstOperand = Convert.ToDouble(calculator.Display);
+                    calculator.Display = repeated.Value.ToString();
+                }
+                else
+                {
+                    if (calculator.Operation == null || calculator.FirstOperand == null)
+                    {
+                        break;
+                    }
+                    double? result = CountResult(calculator.Operation, calculator.FirstOperand, Convert.ToDouble(calculator.Display));
+                    if (result == null)
+                    {
+                        calculator.IsError = true;
+                        break;
+                    }
+                    calculator.PrevOperation = calculator.Operation;
+                    calculator.PrevOperand = Convert.ToDouble(calculator.Display);
+                    calculator.PrevFirstOperand = calculator.FirstOperand;
+                    calculator.Display = result.Value.ToString();
+                    calculator.Operation = null;
+                    calculator.IsEquallyInput = true;
+                    calculator.IsStartInput = true;
+                }
+                break;
+
+            case InputEnum.ChangeSign:
+                if (calculator.IsError == true)
+                {
+                    break;
+                }
+                calculator.Display = (-Convert.ToDouble(calculator.Display)).ToString();
+             
+                if (calculator.IsStartInput == true && calculator.FirstOperand.HasValue)
+                {
+                    calculator.FirstOperand = -calculator.FirstOperand;
+                }
+                break;
+
+            case InputEnum.Decimal:
+                if (calculator.IsError == true)
+                {
+                    break;
+                }
+                if (calculator.IsEquallyInput == true)
+                {
+                    calculator.IsEquallyInput = false;
+                    calculator.PrevOperation = null;
+                    calculator.PrevOperand = null;
+                    calculator.PrevFirstOperand = null;
+                    calculator.IsStartInput = false;
+                    calculator.Display = "0,";
+                }
+                else if (calculator.IsStartInput == true)
+                {
+                    calculator.IsStartInput = false;
+                    calculator.Display = "0,";
+                }
+                else if (calculator.Display.Contains(",") == true)
+                {
+                    break;
+                }
+                else
+                {
+                    calculator.Display += ",";
+                }
+                break;
+
+            case InputEnum.RemoveAll:
+                calculator.Display = "0";
+                calculator.FirstOperand = null;
+                calculator.PrevOperand = null;
+                calculator.PrevFirstOperand = null;
+                calculator.Operation = null;
+                calculator.PrevOperation = null;
+                calculator.IsStartInput = false;
+                calculator.IsEquallyInput = false;
+                calculator.IsError = false;
+                break;
+
+            case InputEnum.RemoveEntry:
+                calculator.Display = "0";
+                calculator.IsEquallyInput = false;
+                calculator.IsError = false;
+                break;
+
+            case InputEnum.RemoveLast:
+                if (calculator.IsError == true || calculator.IsStartInput == true || calculator.IsEquallyInput == true)
+                {
+                    break;
+                }
+                if (calculator.Display.Length > 0)
+                {
+                    calculator.Display = calculator.Display.Substring(0, calculator.Display.Length - 1);
+                }
+                if (calculator.Display == "" || calculator.Display == "-")
+                {
+                    calculator.Display = "0";
+                }
+                break;
+
             default:
-                return;
+                throw new InvalidOperationException();
         }
     }
 
-    public void InputNumber(int input)
+
+    private double? CountResult(InputEnum? operation, double? left, double right)
     {
-        if(calculator.IsError == true)
+        if (operation == null || left == null)
         {
-            return;
+            return null;
         }
-        else if(calculator.IsEquallyInput == true || calculator.IsStartInput == true)
+        double a = left.Value;
+        double b = right;
+        switch (operation)
         {
-            calculator.CurrentValue= input;
-            calculator.IsStartInput = false;
-            calculator.IsEquallyInput = false;
-            calculator.ValuesAfterDot = 0;
-            calculator.IsDotInput = false;
+            case InputEnum.Plus:
+                return a + b;
+            case InputEnum.Minus:
+                return a - b;
+            case InputEnum.Multiply:
+                return a * b;
+            case InputEnum.Divide:
+                if (b == 0)
+                {
+                    return null;
+                }
+                return a / b;
+            default:
+                return null;
         }
-        else if(calculator.IsDotInput == true)
+    }
+
+    private string BuildExpression()
+    {
+        string op = calculator.Operation?.GetDescription() ?? "";
+        string prevop = calculator.PrevOperation?.GetDescription() ?? "";
+
+        if (calculator.IsEquallyInput == true)
         {
-            calculator.ValuesAfterDot += 1;
-            calculator.CurrentValue+= input / (decimal) Math.Pow(10, calculator.ValuesAfterDot);
+            return (calculator.PrevFirstOperand?.ToString() ?? "") +
+                   prevop +
+                   (calculator.PrevOperand?.ToString() ?? "") +
+                   "=";
         }
         else
         {
-            calculator.CurrentValue= calculator.CurrentValue* 10 + input;
-        }
-    }
-
-    public void InputOperation(Operation operation)
-    {
-        if (calculator.IsError == true)
-        {
-            return;
-        }
-        else if (calculator.CurrentOperation == Operation.None && calculator.IsStartInput == false && calculator.IsEquallyInput == false)
-        {
-            calculator.CollectedValue =calculator.CurrentValue;
-            calculator.CurrentOperation = operation;
-        }
-        else if(calculator.IsEquallyInput == true || calculator.IsStartInput == true)
-        {
-            calculator.CurrentOperation = operation;
-        }
-        else if (calculator.CurrentOperation != Operation.None && calculator.IsStartInput == false && calculator.IsEquallyInput == false)
-        {
-            CountResult(calculator.CurrentOperation);
-            calculator.CurrentValue= 0;
-            calculator.CurrentOperation = operation;
-        }
-        calculator.IsStartInput = true;
-        calculator.IsEquallyInput = false;
-        calculator.IsDotInput = false;
-        calculator.ValuesAfterDot = 0;
-    }
-
-    public void InputDot()
-    {
-        if (calculator.IsError == true || calculator.IsDotInput == true)
-        {
-            return;
-        }
-        else if (calculator.IsEquallyInput || calculator.IsStartInput == true)
-        {
-            calculator.CurrentValue= 0;
-            calculator.IsEquallyInput = false;
-            calculator.IsStartInput = false;
-            calculator.ValuesAfterDot = 0;
-        }
-        calculator.IsDotInput= true;
-    }
-
-    public void InputEquall()
-    {
-        if (calculator.IsError == true)
-        {
-            return;
-        }
-        else if (calculator.IsEquallyInput == true)
-        {
-            calculator.CurrentValue= calculator.PrevCollectedValue;
-            calculator.PrevFirstOperand = calculator.CollectedValue;
-            CountResult(calculator.PrevOperation);
-            calculator.CurrentValue= calculator.CollectedValue;
-        }
-        else 
-        {
-            if (calculator.CurrentOperation == Operation.None)
-            {
-                return;
-            }
-            calculator.PrevOperation = calculator.CurrentOperation;
-            calculator.PrevCollectedValue = calculator.CurrentValue;
-            calculator.PrevFirstOperand = calculator.CollectedValue;
-            CountResult(calculator.CurrentOperation);
-            calculator.CurrentValue= calculator.CollectedValue;
-            calculator.CurrentOperation = Operation.None;
-            calculator.IsStartInput = true;
-            calculator.IsEquallyInput = true;
-            calculator.IsDotInput = false;
-            calculator.ValuesAfterDot = 0;
-        }
-    }
-
-    public void RemoveLast()
-    {
-        if (calculator.IsError == true || calculator.IsStartInput == true)
-        {
-            return;
-        }
-        else if (calculator.IsDotInput == true)
-        {
-            if (calculator.ValuesAfterDot > 0)
-            {
-                calculator.ValuesAfterDot -= 1;
-                calculator.CurrentValue= Math.Floor(calculator.CurrentValue* (decimal)Math.Pow(10, calculator.ValuesAfterDot)) / (decimal)Math.Pow(10, calculator.ValuesAfterDot);
-            }
-            else if (calculator.ValuesAfterDot == 0)
-            {
-                calculator.ValuesAfterDot = 0;
-                calculator.IsDotInput = false;
-            }
-        }
-        else
-        {
-            calculator.CurrentValue= Math.Floor(calculator.CurrentValue/ 10);
-        }
-    }
-
-    public void RemoveAll()
-    {
-        calculator.CurrentValue= 0;
-        calculator.CollectedValue = 0;
-        calculator.PrevCollectedValue = 0;
-        calculator.ValuesAfterDot = 0;
-        calculator.CurrentOperation = Operation.None;
-        calculator.PrevOperation = Operation.None;
-        calculator.IsStartInput = false;
-        calculator.IsEquallyInput = false;
-        calculator.IsDotInput = false;
-        calculator.IsError = false;
-        calculator.PrevFirstOperand = 0;
-    }
-
-    public void RemoveEntry()
-    {
-        calculator.CurrentValue= 0;
-        calculator.ValuesAfterDot = 0;
-        calculator.IsStartInput = false;
-        calculator.IsEquallyInput = false;
-        calculator.IsDotInput = false;
-        calculator.IsError = false;
-    }
-
-    public void ChangeSign()
-    {
-        if (calculator.IsError == true)
-        {
-            return;
-        }
-        calculator.CurrentValue*= -1;
-    }
-
-    public CalcState GetState() {
-        return new CalcState(
-            BuildDisplay(),
-            BuildExxpression()
-        );
-    }
-
-    private string BuildDisplay()
-    {
-        if (calculator.IsError == true)
-        {
-            return "Ошибка";
-        }
-        else if (calculator.IsDotInput == true && calculator.ValuesAfterDot == 0)
-        {
-            return calculator.CurrentValue.ToString() + ",";
-        }
-        else if (calculator.ValuesAfterDot > 0)
-        {
-            return calculator.CurrentValue.ToString($"F{calculator.ValuesAfterDot}");
-        }
-        else
-        {
-            return calculator.CurrentValue.ToString();
-        }
-
-    }
-
-    private string BuildExxpression()
-    {
-        string prevop = OperationToSymbol(calculator.PrevOperation);
-        string op = OperationToSymbol(calculator.CurrentOperation);
-        if (calculator.IsEquallyInput)
-        {
-            return calculator.PrevFirstOperand.ToString() +
-            prevop +
-            calculator.PrevCollectedValue.ToString() +
-            "=";
-        }
-        else
-        {
-            if (calculator.CurrentOperation == Operation.None)
+            if (calculator.Operation == null)
             {
                 return "";
             }
-            return calculator.CollectedValue.ToString() + op;
-        }
-    }
-
-    private string OperationToSymbol(Operation op)
-    {
-        switch (op)
-        {
-            case Operation.Addition:
-                return "+";
-            case Operation.Subtraction:
-                return "-";
-            case Operation.Multiplication:
-                return "*";
-            case Operation.Division:
-                return "/";
-            default:
-                return "";
+            return (calculator.FirstOperand?.ToString() ?? "") + op;
         }
     }
 }

@@ -1,20 +1,19 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 
-namespace UI
+namespace UI;
+
+public partial class App : Application
 {
-    public partial class App : Application
+    CalculatorPage page;
+
+    public App(CalculatorPage _page)
     {
-        CalculatorPage page;
+        InitializeComponent();
+        page = _page;
+    }
 
-        public App(CalculatorPage _page)
-        {
-            InitializeComponent();
-            page = _page;
-        }
-
-        protected override Window CreateWindow(IActivationState? activationState)
-        {
-            return new Window(page);
-        }
+    protected override Window CreateWindow(IActivationState? activationState)
+    {
+        return new Window(page);
     }
 }
