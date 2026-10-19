@@ -45,7 +45,9 @@ public enum InputEnum
     [Description("CE")]
     RemoveEntry,
     [Description("←")]
-    RemoveLast
+    RemoveLast,
+    [Description("√")]
+    SQRT
 }
 
 public static class EnumExtensions

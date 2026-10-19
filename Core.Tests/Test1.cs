@@ -211,5 +211,85 @@ namespace CoreTests
 
             Assert.IsNotNull(calc.Display);
         }
+
+        [TestMethod]
+        public void Input_4SqrtEqual_DisplayIs2()
+        {
+            var calc = new CalcService();
+
+            calc.Input(InputEnum.Four);
+            calc.Input(InputEnum.SQRT);
+            calc.Input(InputEnum.Equal);
+
+            Assert.AreEqual("2", calc.Display);
+        }
+
+        [TestMethod]
+        public void Input_3PlusInput_4SqrtDisplayIs2()
+        {
+            var calc = new CalcService();
+
+            calc.Input(InputEnum.Three);
+            calc.Input(InputEnum.Plus);
+            calc.Input(InputEnum.Four);
+            calc.Input(InputEnum.SQRT);
+
+            Assert.AreEqual("2", calc.Display);
+        }
+
+        [TestMethod]
+        public void Input_2PlusInput_4SqrtEqualDisplayIs4()
+        {
+            var calc = new CalcService();
+
+            calc.Input(InputEnum.Three);
+            calc.Input(InputEnum.Plus);
+            calc.Input(InputEnum.Four);
+            calc.Input(InputEnum.SQRT);
+            calc.Input(InputEnum.Equal);
+
+            Assert.AreEqual("5", calc.Display);
+        }
+
+        [TestMethod]
+        public void Input_0SQRTDisplayIs0()
+        {
+            var calc = new CalcService();
+
+            calc.Input(InputEnum.Zero);
+            calc.Input(InputEnum.SQRT);
+
+            Assert.AreEqual("0", calc.Display);
+        }
+
+        [TestMethod]
+        public void Input_ZeroDotInput_TwoInput_FiveSQRTDisplayIs0DOT5()
+        {
+            var calc = new CalcService();
+
+            calc.Input(InputEnum.Zero);
+            calc.Input(InputEnum.Decimal);
+            calc.Input(InputEnum.Two);
+            calc.Input(InputEnum.Five);
+            calc.Input(InputEnum.SQRT);
+
+            Assert.AreEqual("0,5", calc.Display);
+        }
+
+
+        [TestMethod]
+        public void Input_123()
+        {
+            var calc = new CalcService();
+
+            calc.Input(InputEnum.Two);
+            calc.Input(InputEnum.Plus);
+            calc.Input(InputEnum.Six);
+            calc.Input(InputEnum.SQRT);
+            calc.Input(InputEnum.Four);
+            calc.Input(InputEnum.Equal);
+
+            Assert.AreEqual("6", calc.Display);
+        }
     }
 }

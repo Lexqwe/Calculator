@@ -195,6 +195,14 @@ public class CalcService :ICalc
                 }
                 break;
 
+            case InputEnum.SQRT:
+                if (calculator.IsError == true)
+                {
+                    break;
+                }
+                calculator.Display = (Math.Pow(Convert.ToDouble(calculator.Display), 0.5)).ToString();
+                break;
+
             default:
                 throw new InvalidOperationException();
         }
