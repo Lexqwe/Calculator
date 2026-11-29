@@ -39,13 +39,24 @@ public enum InputEnum
     Equal,
     [Description("±")]
     ChangeSign,
-
+    [Description("√")] 
+    SquareRoot,
     [Description("C")]
     RemoveAll,
     [Description("CE")]
     RemoveEntry,
     [Description("←")]
-    RemoveLast
+    RemoveLast,
+    [Description("MC")]
+    MemoryClear,
+    [Description("MR")]
+    MemoryRecall,
+    [Description("M+")]
+    MemoryAdd,
+    [Description("M-")]
+    MemorySubtract,
+    [Description("MS")]
+    MemoryStore
 }
 
 public static class EnumExtensions
@@ -56,4 +67,12 @@ public static class EnumExtensions
         var attribute = field?.GetCustomAttribute<DescriptionAttribute>();
         return attribute?.Description ?? value.ToString();
     }
+}
+
+public enum ExpressionEnum
+{
+    historyExpression,
+    historyExpressionIsEquallyTrue,
+    IsEquallyInput,
+    IsSquareRoot
 }

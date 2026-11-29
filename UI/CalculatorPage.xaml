@@ -2,23 +2,19 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="UI.CalculatorPage"
-             xmlns:vm="clr-namespace:Core.ViewModels;assembly=Core"
-             xmlns:models="clr-namespace:Core.Models;assembly=Core"
-             x:DataType="vm:CalculatorViewModel">
-    <Grid BackgroundColor="LightGrey">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition></ColumnDefinition>
-            <ColumnDefinition></ColumnDefinition>
-            <ColumnDefinition></ColumnDefinition>
-            <ColumnDefinition></ColumnDefinition>
-        </Grid.ColumnDefinitions>
+             xmlns:models="clr-namespace:Core.Models;assembly=Core">
+    <Grid ColumnSpacing="10"
+          BackgroundColor="LightGrey"
+          ColumnDefinitions ="*,*,*,*,auto,auto">
         <Grid.RowDefinitions>
-            <RowDefinition Height="1.8*"></RowDefinition>
-            <RowDefinition></RowDefinition>
-            <RowDefinition></RowDefinition>
-            <RowDefinition></RowDefinition>
-            <RowDefinition></RowDefinition>
-            <RowDefinition></RowDefinition>
+            <RowDefinition Height="1.8*"/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
         </Grid.RowDefinitions>
 
         <VerticalStackLayout
@@ -26,209 +22,320 @@
             HorizontalOptions="End"
             Grid.Row="0"
             Grid.ColumnSpan="4">
-
-            <Label Text="{Binding Expression}" FontSize="55"></Label>
-            <Label Text="{Binding Display}" FontSize="90"></Label>
+            <Label Text="{Binding Expression}" FontSize="30"></Label>
+            <Label Text="{Binding Display}" FontSize="40"></Label>
         </VerticalStackLayout>
+
+        <HorizontalStackLayout Grid.Row="1"
+                               Grid.ColumnSpan="4"
+                               Padding="10"
+                               Spacing="5">
+            <Button Text="MC"
+                    Command="{Binding InputCommand}"
+                    CommandParameter="{x:Static models:InputEnum.MemoryClear}"
+                    IsEnabled="{Binding HasMemory}" />
+            <Button Text="MR"
+                    Command="{Binding InputCommand}"
+                    CommandParameter="{x:Static models:InputEnum.MemoryRecall}"
+                    IsEnabled="{Binding HasMemory}" />
+            <Button Text="M+"
+                    Command="{Binding InputCommand}"
+                    CommandParameter="{x:Static models:InputEnum.MemoryAdd}" />
+            <Button Text="M-"
+                    Command="{Binding InputCommand}"
+                    CommandParameter="{x:Static models:InputEnum.MemorySubtract}" />
+            <Button Text="MS"
+                    Command="{Binding InputCommand}"
+                    CommandParameter="{x:Static models:InputEnum.MemoryStore}" />
+            <Button Text=">M"
+                    Command="{Binding ToggleMemoryPanelCommand}"/>
+        </HorizontalStackLayout>
 
         <Button
             Text="CE"
-            FontSize="55"
+            FontSize="30"
             BorderColor="Black"
             BorderWidth="4"
             Command="{Binding InputCommand}"
             CommandParameter="{x:Static models:InputEnum.RemoveEntry}"
             Grid.Column="0"
-            Grid.Row="1"/>
+            Grid.Row="2"/>
 
         <Button
             Text="C"
-            FontSize="55"
+            FontSize="30"
             BorderColor="Black"
             BorderWidth="4"
             Command="{Binding InputCommand}"
             CommandParameter="{x:Static models:InputEnum.RemoveAll}"
             Grid.Column="1"
-            Grid.Row="1"/>
+            Grid.Row="2"/>
 
         <Button
             Text="X"
-            FontSize="55"
+            FontSize="30"
             BorderWidth="4"
             Command="{Binding InputCommand}"
             CommandParameter="{x:Static models:InputEnum.RemoveLast}"
             BorderColor="Black"
             Grid.Column="2"
-            Grid.Row="1"/>
+            Grid.Row="2"/>
 
         <Button
             Text="="
-            FontSize="55"
+            FontSize="30"
             BorderWidth="4"
             Command="{Binding InputCommand}"
             CommandParameter="{x:Static models:InputEnum.Equal}"
             BorderColor="Black"
             Grid.Column="3"
-            Grid.Row="1"/>
+            Grid.Row="2"/>
 
         <Button
             Text="7"
-            FontSize="55"
+            FontSize="30"
             BorderWidth="4"
             Command="{Binding InputCommand}"
             CommandParameter="{x:Static models:InputEnum.Seven}"
             BorderColor="Black"
             Grid.Column="0"
-            Grid.Row="2"/>
+            Grid.Row="3"/>
 
         <Button
             Text="8"
-            FontSize="55"
+            FontSize="30"
             BorderWidth="4"
             Command="{Binding InputCommand}"
             CommandParameter="{x:Static models:InputEnum.Eight}"
             BorderColor="Black"
             Grid.Column="1"
-            Grid.Row="2"/>
+            Grid.Row="3"/>
 
         <Button
             Text="9"
-            FontSize="55"
+            FontSize="30"
             BorderWidth="4"
             Command="{Binding InputCommand}"
             CommandParameter="{x:Static models:InputEnum.Nine}"
             BorderColor="Black"
             Grid.Column="2"
-            Grid.Row="2"/>
+            Grid.Row="3"/>
 
         <Button
             Text="/"
-            FontSize="55"
+            FontSize="30"
             BorderWidth="4"
             Command="{Binding InputCommand}"
             CommandParameter="{x:Static models:InputEnum.Divide}"
             BorderColor="Black"
             Grid.Column="3"
-            Grid.Row="2"/>
+            Grid.Row="3"/>
 
         <Button
             Text="4"
-            FontSize="55"
+            FontSize="30"
             BorderWidth="4"
             Command="{Binding InputCommand}"
             CommandParameter="{x:Static models:InputEnum.Four}"
             BorderColor="Black"
             Grid.Column="0"
-            Grid.Row="3"/>
+            Grid.Row="4"/>
 
         <Button
             Text="5"
-            FontSize="55"
+            FontSize="30"
             BorderWidth="4"
             Command="{Binding InputCommand}"
             CommandParameter="{x:Static models:InputEnum.Five}"
             BorderColor="Black"
             Grid.Column="1"
-            Grid.Row="3"/>
+            Grid.Row="4"/>
 
         <Button
             Text="6"
-            FontSize="55"
+            FontSize="30"
             BorderWidth="4"
             Command="{Binding InputCommand}"
             CommandParameter="{x:Static models:InputEnum.Six}"
             BorderColor="Black"
             Grid.Column="2"
-            Grid.Row="3"/>
+            Grid.Row="4"/>
 
         <Button
             Text="*"
-            FontSize="55"
+            FontSize="30"
             BorderWidth="4"
             Command="{Binding InputCommand}"
             CommandParameter="{x:Static models:InputEnum.Multiply}"
             BorderColor="Black"
             Grid.Column="3"
-            Grid.Row="3"/>
+            Grid.Row="4"/>
 
         <Button
             Text="1"
-            FontSize="55"
+            FontSize="30"
             BorderWidth="4"
             Command="{Binding InputCommand}"
             CommandParameter="{x:Static models:InputEnum.One}"
             BorderColor="Black"
             Grid.Column="0"
-            Grid.Row="4"/>
+            Grid.Row="5"/>
 
         <Button
             Text="2"
-            FontSize="55"
+            FontSize="30"
             BorderWidth="4"
             Command="{Binding InputCommand}"
             CommandParameter="{x:Static models:InputEnum.Two}"
             BorderColor="Black"
             Grid.Column="1"
-            Grid.Row="4"/>
+            Grid.Row="5"/>
 
         <Button
             Text="3"
-            FontSize="55"
+            FontSize="30"
             BorderWidth="4"
             Command="{Binding InputCommand}"
             CommandParameter="{x:Static models:InputEnum.Three}"
             BorderColor="Black"
             Grid.Column="2"
-            Grid.Row="4"/>
+            Grid.Row="5"/>
 
         <Button
             Text="-"
-            FontSize="55"
+            FontSize="30"
             BorderWidth="4"
             Command="{Binding InputCommand}"
             CommandParameter="{x:Static models:InputEnum.Minus}"
             BorderColor="Black"
             Grid.Column="3"
-            Grid.Row="4"/>
+            Grid.Row="5"/>
 
         <Button
             Text="±"
-            FontSize="55"
+            FontSize="30"
             BorderColor="Black"
             BorderWidth="4"
             Command="{Binding InputCommand}"
             CommandParameter="{x:Static models:InputEnum.ChangeSign}"
             Grid.Column="0"
-            Grid.Row="5"/>
+            Grid.Row="6"/>
 
         <Button
             Text="0"
-            FontSize="55"
+            FontSize="30"
             BorderColor="Black"
             BorderWidth="4"
             Command="{Binding InputCommand}"
             CommandParameter="{x:Static models:InputEnum.Zero}"
             Grid.Column="1"
-            Grid.Row="5"/>
+            Grid.Row="6"/>
 
         <Button
             Text=","
-            FontSize="55"
+            FontSize="30"
             BorderWidth="4"
             Command="{Binding InputCommand}"
             CommandParameter="{x:Static models:InputEnum.Decimal}" 
             BorderColor="Black"
             Grid.Column="2"
-            Grid.Row="5"/>
+            Grid.Row="6"/>
 
         <Button
             Text="+"
-            FontSize="55"
+            FontSize="30"
             BorderWidth="4"
             Command="{Binding InputCommand}"
             CommandParameter="{x:Static models:InputEnum.Plus}"
             BorderColor="Black"
             Grid.Column="3"
-            Grid.Row="5"/>
+            Grid.Row="6"/>
+        <Button
+            Text="√"
+            FontSize="30"
+            BorderWidth="4"
+            Command="{Binding InputCommand}"
+            CommandParameter="{x:Static models:InputEnum.SquareRoot}"
+            BorderColor="Black"
+            Grid.Column="0"
+            Grid.Row="7"/>
+        <Button
+            Text=">H"
+            FontSize="30"
+            BorderWidth="4"
+            Command="{Binding ToggleHistoryPanelCommand}"
+            BorderColor="Black"
+            Grid.Column="3"
+            Grid.Row="7"/>
+        <Grid Grid.Column="4"
+              Grid.RowSpan="999"
+              RowDefinitions ="auto,*"
+              MinimumWidthRequest="200"
+              IsVisible="{Binding IsHistoryPanelVisible}">
+            <Label Grid.Row ="0" Text="История" FontSize="30"/>
+            <CollectionView ItemsSource="{Binding History}"
+                            Grid.Row ="1" >
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout BackgroundColor="LightSlateGray">
+                            <VerticalStackLayout.GestureRecognizers>
+                                <TapGestureRecognizer
+                           Command="{Binding BindingContext.HistoryInputCommand,
+                                     Source={RelativeSource AncestorType={x:Type ContentPage}}}"
+                           CommandParameter="{Binding .}" />
+                            </VerticalStackLayout.GestureRecognizers>
+                            <Label Text="{Binding Expression}" HorizontalTextAlignment="End" FontSize="30"></Label>
+                            <Label Text="{Binding Display}" HorizontalTextAlignment="End" FontSize="30"></Label>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <Grid Grid.Column="5"
+              Grid.RowSpan="999"
+              MinimumWidthRequest="150"
+              RowDefinitions ="auto,*"
+              IsVisible="{Binding IsMemoryPanelVisible}">
+                <Label Grid.Row ="0" Text="Память" FontSize="30"/>
+                <CollectionView Grid.Row ="1" 
+                                ItemsSource="{Binding Memory}">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout BackgroundColor="Gray"
+                                  Padding="10">
+                            <VerticalStackLayout.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding BindingContext.MemoryUseCommand,
+                                                     Source={RelativeSource AncestorType={x:Type ContentPage}}}"
+                                           CommandParameter="{Binding .}" />
+                            </VerticalStackLayout.GestureRecognizers>
+                            <Label Text="{Binding Display}"
+                        FontSize="20"
+                        HorizontalTextAlignment="Center" />
+                            <HorizontalStackLayout Spacing="5">
+                                <Button Text="MC"
+                             Command="{Binding BindingContext.MemoryDeleteItemCommand,
+                                       Source={RelativeSource AncestorType={x:Type ContentPage}}}"
+                             CommandParameter="{Binding .}" />
+                                <Button Text="M+"
+                             Command="{Binding BindingContext.MemoryAddItemCommand,
+                                       Source={RelativeSource AncestorType={x:Type ContentPage}}}"
+                             CommandParameter="{Binding .}" />
+                                <Button Text="M-"
+                             Command="{Binding BindingContext.MemorySubtractItemCommand,
+                                       Source={RelativeSource AncestorType={x:Type ContentPage}}}"
+                             CommandParameter="{Binding .}" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
     </Grid>
 </ContentPage>

@@ -11,4 +11,5 @@ internal class Calc
     internal bool IsStartInput;
     internal bool IsEquallyInput;
     internal bool IsError;
+    internal bool IsSquareRootInput;
 }
